@@ -41,7 +41,6 @@ typedef struct GameState {
 
 // Fonctions externes optionnelles.
 // Si elles existent dans d'autres fichiers, elles prennent la main sans rien casser ici.
-void city_income_wassim(Player *player, City *city) __attribute__((weak));
 void display_state_maxence(const Map *map, const Player *player, const City *city,
 	int turn, int player_units, int barbarians) __attribute__((weak));
 
@@ -110,21 +109,6 @@ static void restore_pm(Unit **units, int count)
 	}
 }
 
-// Revenus de ville : j'utilise le hook externe si dispo, sinon un fallback local.
-static void apply_city_income_wassim(Player *player, City *city)
-{
-	if (city_income_wassim) {
-		city_income_wassim(player, city);
-		return;
-	}
-
-	if (!player || !city || city->hp <= 0) {
-		return;
-	}
-
-	player->gold += city->population;
-	player->science += 1;
-}
 
 // Affichage d'état : j'utilise le hook externe si dispo, sinon affichage console.
 static void print_state_maxence_stub(const GameState *game)
@@ -229,7 +213,10 @@ static void next_turn(GameState *game)
 	restore_pm(game->barbarians, game->barbarian_count);
 
 	// 2) Revenus de ville
-	apply_city_income_wassim(&game->player, &game->city);
+	process_city_resources(&game->city, &game->map);
+	process_city_growth(&game->city, &game->map);
+	process_city_production(&game->city, &game->map);
+	process_player_gold(&game->player, &game->map);
 
 	// 3) Phase Barbares (spawn + déplacement)
 	spawn_random_barbarian(game);

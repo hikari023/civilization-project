@@ -239,7 +239,16 @@ void process_player_gold(Player *player, Map *map) {
             int random_index = rand() % unit_count;
             Unit *martyr_unit = player_units[random_index];
 
-            printf("Une unité de type %d a été licenciée pour des raisons économiques en [%d,%d]...\n",martyr_unit -> type, martyr_unit -> x, martyr_unit-> y );
+            if (martyr_unit->type == UNIT_WARRIOR){
+                printf("Une unité de type GUERRIER a été licenciée pour des raisons économiques en [%d,%d]...\n", martyr_unit -> x, martyr_unit-> y );
+
+            }
+
+            if (martyr_unit->type == UNIT_SETTLER){
+                printf("Une unité de type COLON a été licenciée pour des raisons économiques en [%d,%d]...\n", martyr_unit -> x, martyr_unit-> y );
+
+            }
+
 
             map->tiles[martyr_unit->y][martyr_unit->x].unit = NULL;
 
@@ -295,7 +304,7 @@ int found_city(Unit *settler, Map *map, int *city_id_counter){
     }
 
 
-    //aucunde condition éliminatoire : fondation de la ville
+    //aucune condition éliminatoire : fondation de la ville
 
     City *new_city = malloc(sizeof(City));
     if (!new_city) {
