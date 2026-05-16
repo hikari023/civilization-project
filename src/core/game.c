@@ -15,6 +15,13 @@ void init_game(GameState *game, int width, int height, int seed) {
     game->game_over = 0;
     game ->consecutive_turns_10_cities = 0;
 
+    /* EXT-2 : memset() laisse host_city_id à 0, ce qui se confondrait
+     * avec une ville valide. On force -1 (= "personne"). Les autres
+     * champs wonder_built/x/y sont bien à 0 grâce au memset. */
+    for (int i = 0; i < NUM_WONDERS; i++) {
+        game->wonder_host_city_id[i] = -1;
+    }
+
     // Initialisation Joueur
     game->player.gold = 10;
     game->player.science = 0;

@@ -490,6 +490,14 @@ int main(int argc, char **argv) {
     // -- BROUILLARD --
     init_pair(40, 236, COLOR_BLACK); // Zone Explorée : Gris extrêmement sombre
 
+    // -- EXT-2 : MERVEILLES ET RESSOURCES SPECIALES --
+    init_pair(50, 220, COLOR_BLACK); // Merveille (M) : Or doré
+    init_pair(51, 226, COLOR_BLACK); // Blé (b) : Jaune blé
+    init_pair(52, 245, COLOR_BLACK); // Fer (i) : Gris acier
+    init_pair(53, 208, COLOR_BLACK); // Épices (e) : Orange épicé
+    init_pair(54, 87,  COLOR_BLACK); // Spécimens (s) : Cyan clair
+    init_pair(55, 137, COLOR_BLACK); // Chevaux (h) : Marron clair
+
     // MENU PRINCIPAL
     int state = run_main_menu(&diff_level_ui, &enable_fow_ui);
     if (state == 0) {
@@ -558,7 +566,7 @@ int main(int argc, char **argv) {
         update_fog_of_war(&game, enable_fow_ui);
         
         move(0, 0);
-        display_map_color(&game.map);
+        display_map_color(&game.map, &game.player);
 
         // 1. Affichage d'état (hook externe ou console)
         print_state_maxence_stub(&game);
