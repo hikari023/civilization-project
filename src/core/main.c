@@ -16,6 +16,7 @@
 #include "../../include/core/tech.h"
 #include "../../include/core/ressources.h"
 #include "../../include/core/config.h"
+#include "../../include/core/wonder.h"
 
 #define MAX_TURNS 200
 
@@ -490,7 +491,7 @@ int main(int argc, char **argv) {
     // -- BROUILLARD --
     init_pair(40, 236, COLOR_BLACK); // Zone Explorée : Gris extrêmement sombre
 
-    // -- EXT-2 : MERVEILLES ET RESSOURCES SPECIALES --
+    // -- MERVEILLES ET RESSOURCES SPECIALES --
     init_pair(50, 220, COLOR_BLACK); // Merveille (M) : Or doré
     init_pair(51, 226, COLOR_BLACK); // Blé (b) : Jaune blé
     init_pair(52, 245, COLOR_BLACK); // Fer (i) : Gris acier
@@ -912,6 +913,7 @@ int main(int argc, char **argv) {
 
                             if (target_tile->city->hp <= 0) {
                                 printw("VICTOIRE ! La ville a été rasée !\n");
+                                wonder_handle_city_destroyed(&game, target_tile->city->id);
                                 free(target_tile->city);
                                 target_tile->city = NULL; //On vide la place de parking de la ville
                             }

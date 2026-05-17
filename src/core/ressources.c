@@ -230,7 +230,7 @@ void process_city_growth(City *city,Map *map, GameState *game){
         if (city -> population <= 0){ 
             printw("\nFAMINE : La ville en [%d, %d] a perdu son dernier habitant et disparait...\n", city->x, city->y);
             map->tiles[city->y][city->x].city = NULL; // peu être modififier pour faire un free
-            /* EXT-2 : la ville disparaît, on libère toutes les Merveilles
+            /* la ville disparaît, on libère toutes les Merveilles
              * qu'elle hébergeait pour qu'elles puissent être reconstruites. */
             if (game) {
                 wonder_handle_city_destroyed(game, city->id);
@@ -461,7 +461,7 @@ void process_city_production(City *city, Map *map, Unit **player_units, int *pla
         return;
     }
 
-    /* EXT-2 : Pré-conditions pour les Merveilles
+    /* Pré-conditions pour les Merveilles
      * - Une autre ville (ou la même) a-t-elle déjà construit cette merveille ?
      * - Existe-t-il une case du terrain requis libre dans le rayon ?
      * Si l'une des deux échoue, on annule le projet (la prod est perdue).
@@ -522,7 +522,7 @@ void process_city_production(City *city, Map *map, Unit **player_units, int *pla
                 break;
             }
 
-            /* EXT-2 : Construction d'une Merveille */
+            /* Construction d'une Merveille */
             case PROJECT_WONDER_PYRAMIDS:
             case PROJECT_WONDER_GREAT_LIBRARY:
             case PROJECT_WONDER_COLISEUM:
@@ -589,7 +589,7 @@ void process_city_production(City *city, Map *map, Unit **player_units, int *pla
                         new_unit->pm_max = 2;
                     }
 
-                    /* EXT-2 : bonus Chevaux. Si la ville a une ressource
+                    /* Bonus Chevaux: Si la ville a une ressource
                      * Chevaux dans son rayon ET que la techno Équitation
                      * est débloquée, les unités produites gagnent +1 PM. */
                     if (city->owner && city->owner->unlocked_techs[TECH_EQUITATION]) {
@@ -704,7 +704,7 @@ void control_city_project(City *city, const GameState *game) {
     if (city->has_wall)     { printw("Muraille  "); has_buildings = 1; }
     if (!has_buildings) printw("Aucun");
 
-    /* EXT-2 : on liste les Merveilles hébergées par cette ville. */
+    /* On liste les Merveilles hébergées par cette ville. */
     if (game) {
         int has_wonder_here = 0;
         for (int w = 0; w < NUM_WONDERS; w++) {
@@ -784,7 +784,7 @@ void control_city_project(City *city, const GameState *game) {
         attron(A_DIM); printw("[9] [BLOQUE] Archer       - Necessite Caserne + Chasse"); attroff(A_DIM);
     }
 
-    /* EXT-2 : Bloc Merveilles. Touches P, B, C, T, J. */
+    /*  Bloc Merveilles: Touches P, B, C, T, J. */
     line++;
     move(line++, start_x);
     attron(A_BOLD); printw("-- MERVEILLES DU MONDE --"); attroff(A_BOLD);
@@ -847,7 +847,7 @@ void control_city_project(City *city, const GameState *game) {
 
     move(line++, start_x);
 
-    /* EXT-2 : on traite d'abord les touches lettre pour les Merveilles */
+    /* On traite d'abord les touches lettre pour les Merveilles */
     WonderType picked_wonder = WONDER_NONE;
     switch (ch) {
         case 'P': case 'p': picked_wonder = WONDER_PYRAMIDS;       break;

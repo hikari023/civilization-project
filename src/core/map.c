@@ -61,7 +61,7 @@ Map* create_map_noise(int width, int height, int seed) {
             tuiles[h][w].city = NULL;
             tuiles[h][w].unit = NULL;
             tuiles[h][w].camp = NULL;
-            /* EXT-2 : par défaut pas de merveille ni de ressource spéciale. */
+            /* par défaut pas de merveille ni de ressource spéciale. */
             tuiles[h][w].wonder = WONDER_NONE;
             tuiles[h][w].special_ressources = SPRES_NONE;
         }
@@ -258,7 +258,7 @@ void display_map_color(Map* map, const Player *player) {
                     continue;
                 }
 
-                /* EXT-2 : Ressource spéciale visible uniquement si la techno requise
+                /* Ressource spéciale visible uniquement si la techno requise
                  * est débloquée (ou si player == NULL, mode debug). */
                 else if (tile->special_ressources != SPRES_NONE) {
                     SpecialResourceType sr = (SpecialResourceType)tile->special_ressources;

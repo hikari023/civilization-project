@@ -175,7 +175,7 @@ void next_turn(GameState *game) {
     move_barbarians_random(game);
 
     // 4) mise à jour de la recherche des technologies
-    update_research(&game->player);
+    update_research(&game->player, game);
 
     game->turn++;
 }
