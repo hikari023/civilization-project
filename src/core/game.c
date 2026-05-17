@@ -161,9 +161,9 @@ void next_turn(GameState *game) {
     // 2) Revenus des villes (Boucle sur toutes les villes possédées)
     for (int i = 0; i < game->city_count; i++) {
         if (game->cities[i] != NULL) {
-            process_city_resources(game->cities[i], &game->map);
-            process_city_growth(game->cities[i], &game->map);
-            process_city_production(game->cities[i], &game->map, game->player_units, &game->player_unit_count);
+            process_city_resources(game->cities[i], &game->map, game);
+            process_city_growth(game->cities[i], &game->map, game);
+            process_city_production(game->cities[i], &game->map, game->player_units, &game->player_unit_count, game);
         }
     }
     

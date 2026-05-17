@@ -770,7 +770,7 @@ int main(int argc, char **argv) {
                         continue;
                     }
                     // On envoie la ville sélectionnée à la fonction de gestion
-                    control_city_project(game.cities[selected_city_idx]);
+                    control_city_project(game.cities[selected_city_idx], &game);
                 } else {
                     strcpy(status_msg, "Selectionnez une ville avec la souris d'abord !");
                 }

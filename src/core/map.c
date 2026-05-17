@@ -252,6 +252,12 @@ void display_map_color(Map* map, const Player *player) {
                     continue; // Si il y a un camp on affiche que ça et on passe à la case suivante
                 }
 
+                /* Merveille visible */
+                else if (tile->wonder != WONDER_NONE) {
+                    attron(COLOR_PAIR(50) | A_BOLD); printw("M "); attroff(COLOR_PAIR(50) | A_BOLD);
+                    continue;
+                }
+
                 /* EXT-2 : Ressource spéciale visible uniquement si la techno requise
                  * est débloquée (ou si player == NULL, mode debug). */
                 else if (tile->special_ressources != SPRES_NONE) {
