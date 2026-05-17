@@ -63,7 +63,7 @@ int save_game(const char*filename, GameState * state) {
     for (int i=0; i<state->barbarian_count; i++) {
         if(state->barbarians[i] != NULL) {
             Unit temp_barb = *(state->barbarians[i]);
-            temp_barb.owner = NULL; // On ne sauvegarde pas le pointeur vers le joueur pour éviter les problèmes de référence circulaire
+            temp_barb.owner = NULL; // On ne sauvegarde pas le pointeur vers le joueur pour éviter les problèmes de référence circulaire 
             fwrite(&temp_barb, sizeof(Unit), 1, file);
         }
     }
