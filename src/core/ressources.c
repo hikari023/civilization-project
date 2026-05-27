@@ -449,6 +449,12 @@ void process_city_production(City *city, Map *map, Unit **player_units, int *pla
         return;
     }
 
+    // Le guerrier nécessite Artisanat.
+    if (city->current_project == PROJECT_WARRIOR &&
+        (!city->owner || !city->owner->unlocked_techs[TECH_ARTISANAT])) {
+        return;
+    }
+
     // L'archer nécessite la technologie Chasse.
     if (city->current_project == PROJECT_ARCHER &&
         (!city->owner || !city->owner->unlocked_techs[TECH_CHASSE])) {
@@ -780,10 +786,10 @@ void control_city_project(City *city, const GameState *game) {
     move(line++, start_x); printw("[1] Colon (50 Prod)       - Fonde une nouvelle ville");
     
     move(line++, start_x);
-    if (city->has_barrack) {
+    if (city->has_barrack && city->owner && city->owner->unlocked_techs[TECH_ARTISANAT]) {
         printw("[2] Guerrier (40 Prod)    - Unite militaire (Force: 3, PM: 3)");
     } else {
-        attron(A_DIM); printw("[2] [BLOQUE] Guerrier     - Necessite une Caserne"); attroff(A_DIM);
+        attron(A_DIM); printw("[2] [BLOQUE] Guerrier     - Necessite Caserne + Artisanat"); attroff(A_DIM);
     }
 
     if (!city->has_granary)  { move(line++, start_x); printw("[3] Grenier (30 Prod)     - Bonus : +3 Nourriture/tour"); }
@@ -938,11 +944,13 @@ void control_city_project(City *city, const GameState *game) {
                     printw("Projet defini : Colon"); 
                     break;
                 case 2: 
-                    if (city->has_barrack) {
+                    if (city->has_barrack && city->owner && city->owner->unlocked_techs[TECH_ARTISANAT]) {
                         city->current_project = PROJECT_WARRIOR; city->production_stored = 0;
                         printw("Projet defini : Guerrier");
-                    } else {
+                    } else if (!city->has_barrack) {
                         printw("Impossible : Vous n'avez pas de caserne !");
+                    } else {
+                        printw("Impossible : le Guerrier necessite la technologie Artisanat !");
                     }
                     break;
                 case 3: city->current_project = PROJECT_GRANARY; city->production_stored = 0; printw("Projet defini : Grenier"); break;
